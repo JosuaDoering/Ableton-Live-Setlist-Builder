@@ -43,10 +43,14 @@ order, each followed by an empty separator scene.
 
 ## Download
 
-Ready-made builds are available on the [GitHub Releases page](https://github.com/JosuaDoering/Ableton-Live-Setlist-Builder/releases).
+Ready-made builds for macOS and Windows are available on the
+[GitHub Releases page](https://github.com/JosuaDoering/Ableton-Live-Setlist-Builder/releases).
 
-On macOS, the app is not notarized. If macOS blocks it on first launch: open **System Settings →
-Privacy & Security**, scroll down and click **Open Anyway**.
+- **macOS:** unzip the archive, move the app to `/Applications`, and start it. On first launch,
+  open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, or
+  right-click the app → **Open**.
+- **Windows:** unzip the archive and run `Ableton Live Setlist Builder.exe`. The WebView2 runtime
+  is required (preinstalled on Windows 11; if missing, install it from Microsoft).
 
 
 
