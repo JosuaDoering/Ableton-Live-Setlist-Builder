@@ -2080,7 +2080,9 @@ def _retarget_sample_refs(
 
         new_type, new_rel = _target_relative_link(resolved, target_dir)
         new_path = resolved.as_posix()
-        if (old_type, old_rel, old_path) != (new_type, new_rel, new_path):
+        old_path_cmp = Path(old_path).as_posix() if old_path else old_path
+        old_rel_cmp = old_rel.replace("\\", "/")
+        if (old_type, old_rel_cmp, old_path_cmp) != (new_type, new_rel, new_path):
             stats.relinked_samples.add(new_path)
         _set_file_ref_value(file_ref, "RelativePathType", new_type)
         _set_file_ref_value(file_ref, "RelativePath", new_rel)
