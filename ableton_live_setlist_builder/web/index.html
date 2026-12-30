@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ableton Live Setlist Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <div class="brand-text">
+            <h1>Ableton Live Setlist Builder</h1>
+          </div>
+        </div>
+      </header>
+
+      <div id="bridge-warning" class="banner error hidden" role="alert">
+        <strong>The app interface is not connected.</strong>
+        Please launch the app via <code>run.command</code> (macOS) or <code>run.bat</code> (Windows)
+        and do not open it directly in the browser.
+      </div>
+
+      <main class="layout">
+        <div class="main-column">
+          <section class="card sources-card" aria-labelledby="sources-title">
+            <div class="card-head">
+              <div class="card-head-text">
+                <h2 id="sources-title">Source Sets</h2>
+                <p>Songs are appended in this order — each song is followed by an empty separator scene.</p>
+              </div>
+            </div>
+
+            <div id="source-recent" class="recent-row"></div>
+            <div id="source-list" class="slot-list" aria-live="polite"></div>
+
+            <button id="add-source" class="btn add-btn" type="button">
+              <span class="plus-icon" aria-hidden="true">+</span>
+              Add another source set
+            </button>
+          </section>
+
+          <section id="result-card" class="card result-card hidden" aria-live="polite"></section>
+        </div>
+
+        <aside class="side-column">
+          <section class="card target-card" aria-labelledby="target-title">
+            <div class="card-head">
+              <div class="card-head-text">
+                <h2 id="target-title">Target Set</h2>
+                <p>The target set where the new scenes are inserted at the start or end.</p>
+              </div>
+            </div>
+
+            <div id="target-recent" class="recent-row"></div>
+            <div id="target-slot"></div>
+            <div id="target-note" class="target-note hidden"></div>
+          </section>
+
+          <section class="card action-card" aria-labelledby="action-title">
+            <div class="action-head">
+              <h2 id="action-title">Setlist</h2>
+              <span id="song-count" class="count-pill">0 songs</span>
+            </div>
+
+            <div id="playlist" class="playlist"></div>
+
+            <div class="position-box" id="position-box">
+              <span class="position-label">Insert new songs</span>
+              <div class="position-toggle" role="radiogroup" aria-label="Insert position">
+                <label class="position-option">
+                  <input type="radio" name="insert-position" value="end" checked />
+                  <span>At the end</span>
+                </label>
+                <label class="position-option">
+                  <input type="radio" name="insert-position" value="start" />
+                  <span>At the start</span>
+                </label>
+              </div>
+              <p class="position-hint">Existing scenes stay unchanged.</p>
+            </div>
+
+            <div class="summary-box">
+              <div class="summary-row" title="Includes one empty separator scene per imported song">
+                <span>New scenes <span class="summary-note">incl. separator</span></span>
+                <strong id="sum-new-scenes">+0</strong>
+              </div>
+              <div class="summary-row">
+                <span>New clips</span>
+                <strong id="sum-new-clips">+0</strong>
+              </div>
+              <div class="summary-row total">
+                <span>Scenes in target set after</span>
+                <strong id="sum-total-scenes">–</strong>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button id="merge-btn" class="btn primary" type="button" disabled>
+                <span class="btn-label">Add to target set</span>
+              </button>
+            </div>
+
+            <div id="action-error" class="inline-error hidden" role="alert"></div>
+
+            <div class="hint">
+              <p>
+                Close the target set in Ableton Live before applying. The original is automatically
+                backed up in the <code>Backup</code> folder next to the set.
+              </p>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div id="mapping-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mapping-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="mapping-title">Map tracks manually</h2>
+          <button class="icon-btn" type="button" data-mapping-action="cancel" title="Cancel" aria-label="Cancel">×</button>
+        </div>
+        <p id="mapping-summary" class="modal-summary"></p>
+        <div id="mapping-list" class="mapping-list"></div>
+        <div class="modal-actions">
+          <button id="mapping-cancel" class="btn ghost" type="button">Cancel</button>
+          <button id="mapping-confirm" class="btn primary" type="button">Add to target set</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="assertive"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
