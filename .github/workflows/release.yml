@@ -12,7 +12,8 @@ jobs:
   build-macos:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" .
 
       - uses: actions/setup-python@v5
         with:
@@ -54,7 +55,11 @@ jobs:
   build-windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch $env:GITHUB_REF_NAME "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git" .
+          if ($LASTEXITCODE -ne 0) { throw "Checkout failed" }
 
       - uses: actions/setup-python@v5
         with:
